@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argontita – Pemandu Wisata Labuan Bajo & Pulau Komodo</title>
+<meta name="description" content="Argontita, pemandu wisata lokal Labuan Bajo. Open trip & private trip ke Pulau Komodo, Pulau Padar, Pink Beach, Manta Point, dan Pulau Kalong.">
+<meta property="og:title" content="Argontita – Pemandu Wisata Labuan Bajo">
+<meta property="og:description" content="Jelajahi Komodo, Padar, Pink Beach, Manta Point & Pulau Kalong bersama pemandu lokal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#0b4f6c; --sea-d:#073447; --teal:#1a9aa0; --sand:#f6efe3; --sun:#f08a3c; --ink:#16252d; --muted:#5c6f78;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1080px,92%);margin-inline:auto}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:rgba(7,52,71,.94);backdrop-filter:blur(8px);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.25rem}
+  .logo span{color:var(--sun)}
+  .nav-r{display:flex;align-items:center;gap:18px;font-size:.92rem}
+  .nav-r a.lnk{opacity:.85}
+  .nav-r a.lnk:hover{opacity:1}
+  .lang{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem;cursor:pointer;font-family:inherit}
+  @media(max-width:640px){.nav-r a.lnk{display:none}}
+
+  /* HERO */
+  .hero{position:relative;color:#fff;padding:90px 0 110px;overflow:hidden;
+    background:url(images/hero.jpg) center/cover,
+      linear-gradient(160deg,var(--sea-d) 0%,var(--sea) 45%,var(--teal) 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,52,71,.25),rgba(7,52,71,.7))}
+  .hero .wrap{position:relative}
+  .tag{display:inline-block;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:99px;font-size:.82rem;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.2rem,7vw,4rem);max-width:14ch}
+  .hero p{max-width:46ch;margin:18px 0 28px;font-size:1.08rem;opacity:.95}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-weight:600;font-size:.98rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:#25d366;color:#05301a}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+
+  /* SECTIONS */
+  section{padding:72px 0}
+  .eyebrow{color:var(--teal);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:12px;color:var(--sea-d)}
+  .lead{color:var(--muted);max-width:56ch;margin-bottom:34px}
+
+  /* DESTINASI */
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .card{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(7,52,71,.08)}
+  .card .ph{height:190px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:2rem}
+  .card .body{padding:18px 20px 22px}
+  .card h3{font-size:1.3rem;margin-bottom:6px;color:var(--sea-d)}
+  .card p{color:var(--muted);font-size:.94rem}
+  .p1{background:url(images/komodo.jpg) center/cover,linear-gradient(135deg,#6b8f3a,#2f5d2a)}
+  .p2{background:url(images/padar.jpg) center/cover,linear-gradient(135deg,#e9b44c,#3f8f5a)}
+  .p3{background:url(images/pink-beach.jpg) center/cover,linear-gradient(135deg,#f4a6b7,#e26d8a)}
+  .p4{background:url(images/manta.jpg) center/cover,linear-gradient(135deg,#1a9aa0,#073447)}
+  .p5{background:url(images/kalong.jpg) center/cover,linear-gradient(135deg,#f08a3c,#5a2e5e)}
+
+  /* TENTANG */
+  .about{background:#fff}
+  .about .wrap{display:grid;gap:36px;align-items:center}
+  @media(min-width:800px){.about .wrap{grid-template-columns:1fr 1.2fr}}
+  .portrait{aspect-ratio:4/5;border-radius:var(--r);background:url(images/argontita.jpg) center/cover,linear-gradient(160deg,var(--teal),var(--sea-d));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:.9rem}
+  .why{list-style:none;margin-top:18px;display:grid;gap:12px}
+  .why li{padding-left:30px;position:relative}
+  .why li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;display:grid;place-items:center}
+
+  /* KONTAK */
+  .contact{background:linear-gradient(160deg,var(--sea-d),var(--sea));color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact .lead{color:rgba(255,255,255,.85);margin-inline:auto}
+  .cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:860px;margin:0 auto}
+  .cbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:20px 16px;transition:background .2s}
+  .cbox:hover{background:rgba(255,255,255,.18)}
+  .cbox b{display:block;font-size:1.05rem;margin:6px 0 2px}
+  .cbox small{opacity:.8;word-break:break-all}
+  .cbox .ic{font-size:1.6rem}
+
+  footer{background:var(--sea-d);color:rgba(255,255,255,.6);text-align:center;padding:22px 0;font-size:.85rem}
+
+  /* FLOATING WA */
+  .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#05301a;font-weight:600;padding:13px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Argon<span>tita</span></a>
+    <div class="nav-r">
+      <a class="lnk" href="#destinasi" data-id="Destinasi" data-en="Destinations">Destinasi</a>
+      <a class="lnk" href="#tentang" data-id="Tentang" data-en="About">Tentang</a>
+      <a class="lnk" href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+      <button class="lang" id="langBtn" aria-label="Ganti bahasa / Switch language">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag" data-id="📍 Pemandu Wisata Lokal · Labuan Bajo" data-en="📍 Local Tour Guide · Labuan Bajo">📍 Pemandu Wisata Lokal · Labuan Bajo</span>
+    <h1 data-id="Jelajahi Komodo bersama pemandu lokal" data-en="Explore Komodo with a local guide">Jelajahi Komodo bersama pemandu lokal</h1>
+    <p data-id="Halo, saya Argontita. Saya temani perjalananmu ke Pulau Komodo, Padar, Pink Beach, Manta Point, dan Pulau Kalong dengan ramah, aman, dan penuh cerita."
+       data-en="Hi, I'm Argontita. I'll guide you through Komodo, Padar, Pink Beach, Manta Point and Kalong Island, safe, friendly and full of local stories.">Halo, saya Argontita. Saya temani perjalananmu ke Pulau Komodo, Padar, Pink Beach, Manta Point, dan Pulau Kalong dengan ramah, aman, dan penuh cerita.</p>
+    <div class="btns">
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener" data-id="💬 Chat WhatsApp" data-en="💬 Chat on WhatsApp">💬 Chat WhatsApp</a>
+      <a class="btn btn-ghost" href="#destinasi" data-id="Lihat Destinasi" data-en="See Destinations">Lihat Destinasi</a>
+    </div>
+  </div>
+</header>
+
+<section id="destinasi">
+  <div class="wrap">
+    <div class="eyebrow" data-id="Destinasi" data-en="Destinations">Destinasi</div>
+    <h2 data-id="Tempat yang akan kita kunjungi" data-en="Places we'll visit">Tempat yang akan kita kunjungi</h2>
+    <p class="lead" data-id="Lima destinasi favorit di Taman Nasional Komodo dan sekitarnya." data-en="Five favourite spots in and around Komodo National Park.">Lima destinasi favorit di Taman Nasional Komodo dan sekitarnya.</p>
+    <div class="grid">
+      <article class="card"><div class="ph p1"></div><div class="body"><h3>Pulau Komodo</h3>
+        <p data-id="Bertemu langsung komodo, kadal terbesar di dunia, dengan trekking bersama ranger dan pemandu." data-en="See the Komodo dragon, the world's largest lizard, on a trek with rangers and your guide.">Bertemu langsung komodo, kadal terbesar di dunia, dengan trekking bersama ranger dan pemandu.</p></div></article>
+      <article class="card"><div class="ph p2"></div><div class="body"><h3>Pulau Padar</h3>
+        <p data-id="Mendaki ke puncak untuk pemandangan ikonik tiga teluk dengan pasir berbeda warna." data-en="Hike to the summit for the iconic view of three bays with different coloured sands.">Mendaki ke puncak untuk pemandangan ikonik tiga teluk dengan pasir berbeda warna.</p></div></article>
+      <article class="card"><div class="ph p3"></div><div class="body"><h3>Pink Beach</h3>
+        <p data-id="Pantai berpasir merah muda yang cantik, cocok untuk snorkeling dan bersantai." data-en="A beautiful pink-sand beach, perfect for snorkelling and relaxing.">Pantai berpasir merah muda yang cantik, cocok untuk snorkeling dan bersantai.</p></div></article>
+      <article class="card"><div class="ph p4"></div><div class="body"><h3>Manta Point</h3>
+        <p data-id="Snorkeling bersama pari manta yang anggun di perairan jernih Komodo." data-en="Snorkel alongside graceful manta rays in Komodo's clear waters.">Snorkeling bersama pari manta yang anggun di perairan jernih Komodo.</p></div></article>
+      <article class="card"><div class="ph p5"></div><div class="body"><h3>Pulau Kalong</h3>
+        <p data-id="Saksikan ribuan kalong terbang keluar saat matahari terbenam. Momen yang tak terlupakan." data-en="Watch thousands of flying foxes take off at sunset. An unforgettable moment.">Saksikan ribuan kalong terbang keluar saat matahari terbenam. Momen yang tak terlupakan.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="wrap">
+    <div class="portrait"><span data-id="" data-en="Photo of Argontita"></span></div>
+    <div>
+      <div class="eyebrow" data-id="Tentang Saya" data-en="About Me">Tentang Saya</div>
+      <h2 data-id="Pemandu lokal yang kenal setiap sudut Komodo" data-en="A local guide who knows every corner of Komodo">Pemandu lokal yang kenal setiap sudut Komodo</h2>
+      <p data-id="Saya Argontita, pemandu wisata di Labuan Bajo. Saya senang berbagi cerita tentang alam, budaya, dan kehidupan di Flores dengan setiap tamu, baik solo, pasangan, keluarga, maupun grup."
+         data-en="I'm Argontita, a tour guide in Labuan Bajo. I love sharing stories about the nature, culture and life of Flores with every guest, whether solo, couples, families or groups.">Saya Argontita, pemandu wisata di Labuan Bajo. Saya senang berbagi cerita tentang alam, budaya, dan kehidupan di Flores dengan setiap tamu, baik solo, pasangan, keluarga, maupun grup.</p>
+      <ul class="why">
+        <li data-id="Pemandu lokal yang paham medan dan cuaca" data-en="Local guide who knows the terrain and weather">Pemandu lokal yang paham medan dan cuaca</li>
+        <li data-id="Komunikasi mudah lewat WhatsApp" data-en="Easy communication via WhatsApp">Komunikasi mudah lewat WhatsApp</li>
+        <li data-id="Itinerary bisa disesuaikan dengan keinginanmu" data-en="Itinerary tailored to what you want">Itinerary bisa disesuaikan dengan keinginanmu</li>
+        <li data-id="Tahu spot foto terbaik dan waktu terbaik berkunjung" data-en="Knows the best photo spots and best times to visit">Tahu spot foto terbaik dan waktu terbaik berkunjung</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#7fdde0" data-id="Kontak" data-en="Contact">Kontak</div>
+    <h2 data-id="Siap berpetualang? Hubungi saya" data-en="Ready for an adventure? Get in touch">Siap berpetualang? Hubungi saya</h2>
+    <p class="lead" data-id="Tanyakan jadwal, harga, atau rencana perjalananmu. Biasanya saya balas di hari yang sama." data-en="Ask about dates, prices or your trip plan. I usually reply the same day.">Tanyakan jadwal, harga, atau rencana perjalananmu. Biasanya saya balas di hari yang sama.</p>
+    <div class="cgrid">
+      <a class="cbox" data-wa href="#" target="_blank" rel="noopener"><div class="ic"></div><b>WhatsApp</b><small>0812-2661-4769</small></a>
+      <a class="cbox" href="mailto:masnoargontita21@gmail.com"><div class="ic"></div><b>Email</b><small>masnoargontita21@gmail.com</small></a>
+      <a class="cbox" href="https://www.instagram.com/argontita_ano?knvt=MWZnejdzdTBnNjNveQ==" target="_blank" rel="noopener"><div class="ic"></div><b>Instagram</b><small>@argontita_ano</small></a>
+      <a class="cbox" href="https://www.tiktok.com/@argontita?_r=1&_t=ZS-9Br43FFPfcc" target="_blank" rel="noopener"><div class="ic"></div><b>TikTok</b><small>@argontita10</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Argontita · Labuan Bajo, Flores, NTT</footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"> <span data-id="Chat" data-en="Chat">Chat</span></a>
+
+<script>
+  // Nomor WhatsApp (format internasional tanpa + atau 0 di depan)
+  const WA = "6281226614769";
+  const msg = {
+    id: "Halo Kak Argontita, saya tertarik trip ke Komodo. Boleh tanya jadwal dan harganya?",
+    en: "Hi Argontita, I'm interested in a Komodo trip. Could I ask about dates and prices?"
+  };
+  let lang = "id";
+  function apply(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-id]").forEach(el => el.textContent = el.dataset[lang]);
+    document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg[lang])}`);
+    document.getElementById("langBtn").textContent = lang === "id" ? "EN" : "ID";
+  }
+  document.getElementById("langBtn").onclick = () => { lang = lang === "id" ? "en" : "id"; apply(); };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  apply();
+</script>
+</body>
+</html>
