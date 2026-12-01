@@ -21,17 +21,41 @@
   h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
   a{color:inherit;text-decoration:none}
   .wrap{width:min(1080px,92%);margin-inline:auto}
+  header,section{scroll-margin-top:60px}
 
   /* NAV */
   nav{position:sticky;top:0;z-index:20;background:rgba(7,52,71,.94);backdrop-filter:blur(8px);color:#fff}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.25rem}
   .logo span{color:var(--sun)}
-  .nav-r{display:flex;align-items:center;gap:18px;font-size:.92rem}
-  .nav-r a.lnk{opacity:.85}
+  .nav-r{display:flex;align-items:center;gap:14px;font-size:.92rem}
+  .nav-r a.lnk{opacity:.85;margin-right:4px}
   .nav-r a.lnk:hover{opacity:1}
   .lang{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:4px 12px;font-size:.8rem;cursor:pointer;font-family:inherit}
-  @media(max-width:640px){.nav-r a.lnk{display:none}}
+
+  /* TOMBOL MENU (HP) */
+  .burger{display:none;width:38px;height:32px;border:1px solid rgba(255,255,255,.4);background:none;border-radius:10px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+  .burger span{display:block;width:16px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+  .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* DAFTAR MENU (HP) */
+  .mmenu{position:absolute;top:60px;left:0;right:0;background:var(--sea-d);padding:6px 4% 20px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .mmenu.open{opacity:1;visibility:visible;transform:none}
+  .mmenu a{display:block;color:#fff;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .mmenu a.mm-wa{background:#25d366;color:#05301a;font-weight:600;text-align:center;border-radius:99px;padding:12px;margin-top:16px;border:0}
+  .mm-social{display:flex;gap:10px;margin-top:14px}
+  .mm-social a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:.88rem}
+  .mm-ic{width:16px;height:16px;filter:brightness(0) invert(1)}
+
+  @media(max-width:640px){
+    .nav-r a.lnk{display:none}
+    .burger{display:flex}
+  }
+  @media(min-width:641px){
+    .mmenu{display:none}
+  }
 
   /* HERO */
   .hero{position:relative;color:#fff;padding:90px 0 110px;overflow:hidden;
@@ -41,12 +65,15 @@
   .hero .wrap{position:relative}
   .tag{display:inline-block;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:99px;font-size:.82rem;margin-bottom:18px}
   .hero h1{font-size:clamp(2.2rem,7vw,4rem);max-width:14ch}
-  .hero p{max-width:46ch;margin:18px 0 28px;font-size:1.08rem;opacity:.95}
+  .hero p{max-width:46ch;margin:18px 0 20px;font-size:.9rem;opacity:.95}
   .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-weight:600;font-size:.98rem;transition:transform .15s}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;font-weight:600;font-size:.85rem;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
   .btn-wa{background:#25d366;color:#05301a}
   .btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+  @media(max-width:700px){
+    .hero p{margin-top:140px}
+  }
 
   /* SECTIONS */
   section{padding:72px 0}
@@ -80,25 +107,20 @@
   .contact{background:linear-gradient(160deg,var(--sea-d),var(--sea));color:#fff;text-align:center}
   .contact h2{color:#fff}
   .contact .lead{color:rgba(255,255,255,.85);margin-inline:auto}
-  .cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:860px;margin:0 auto}
-  .cbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:20px 16px;transition:background .2s}
+  .cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:860px;margin:0 auto}
+  .cbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:16px 12px;transition:background .2s}
   .cbox:hover{background:rgba(255,255,255,.18)}
-  .cbox b{display:block;font-size:1.05rem;margin:6px 0 2px}
-  .cbox small{opacity:.8;word-break:break-all}
-  .cbox .ic{font-size:1.6rem}
+  .cbox .ic-img{display:block;width:26px;height:26px;margin:0 auto 6px;filter:brightness(0) invert(1)}
+  .cbox b{display:block;font-size:1rem;margin:0 0 2px}
+  .cbox small{display:block;opacity:.8;font-size:.8rem;word-break:normal;overflow-wrap:anywhere}
+  @media(max-width:640px){
+    .cgrid{grid-template-columns:repeat(2,1fr)}
+  }
 
   footer{background:var(--sea-d);color:rgba(255,255,255,.6);text-align:center;padding:22px 0;font-size:.85rem}
 
   /* FLOATING WA */
-  .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#05301a;font-weight:600;padding:13px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
-/* Revisi hero */
-.hero p{font-size:.9rem;margin-bottom:20px}
-.btn{padding:9px 18px;font-size:.85rem}
-.fab{padding:9px 15px;font-size:.85rem}
-
-@media(max-width:700px){
-  .hero p{margin-top:140px}
-}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#05301a;font-weight:600;padding:9px 15px;font-size:.85rem;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
@@ -111,6 +133,19 @@
       <a class="lnk" href="#tentang" data-id="Tentang" data-en="About">Tentang</a>
       <a class="lnk" href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
       <button class="lang" id="langBtn" aria-label="Ganti bahasa / Switch language">EN</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mmenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#destinasi" data-id="Destinasi" data-en="Destinations">Destinasi</a>
+    <a href="#tentang" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+    <a class="mm-wa" data-wa href="#" target="_blank" rel="noopener" data-id="💬 Chat WhatsApp" data-en="💬 Chat on WhatsApp">💬 Chat WhatsApp</a>
+    <div class="mm-social">
+      <a href="https://www.instagram.com/argontita_ano" target="_blank" rel="noopener"><img class="mm-ic" src="images/instagram.svg" alt="">Instagram</a>
+      <a href="https://www.tiktok.com/@argontita" target="_blank" rel="noopener"><img class="mm-ic" src="images/tiktok.svg" alt="">TikTok</a>
     </div>
   </div>
 </nav>
@@ -172,10 +207,10 @@
     <h2 data-id="Siap berpetualang? Hubungi saya" data-en="Ready for an adventure? Get in touch">Siap berpetualang? Hubungi saya</h2>
     <p class="lead" data-id="Tanyakan jadwal, harga, atau rencana perjalananmu. Biasanya saya balas di hari yang sama." data-en="Ask about dates, prices or your trip plan. I usually reply the same day.">Tanyakan jadwal, harga, atau rencana perjalananmu. Biasanya saya balas di hari yang sama.</p>
     <div class="cgrid">
-      <a class="cbox" data-wa href="#" target="_blank" rel="noopener"><div class="ic"></div><b>WhatsApp</b><small>0812-2661-4769</small></a>
-      <a class="cbox" href="mailto:masnoargontita21@gmail.com"><div class="ic"></div><b>Email</b><small>masnoargontita21@gmail.com</small></a>
-      <a class="cbox" href="https://www.instagram.com/argontita_ano?knvt=MWZnejdzdTBnNjNveQ==" target="_blank" rel="noopener"><div class="ic"></div><b>Instagram</b><small>@argontita_ano</small></a>
-      <a class="cbox" href="https://www.tiktok.com/@argontita?_r=1&_t=ZS-9Br43FFPfcc" target="_blank" rel="noopener"><div class="ic"></div><b>TikTok</b><small>@argontita10</small></a>
+      <a class="cbox" data-wa href="#" target="_blank" rel="noopener"><img class="ic-img" src="images/whatsapp.svg" alt=""><b>WhatsApp</b><small>0812-2661-4769</small></a>
+      <a class="cbox" href="mailto:masnoargontita21@gmail.com"><img class="ic-img" src="images/gmail.svg" alt=""><b>Email</b><small>masnoargontita21@<wbr>gmail.com</small></a>
+      <a class="cbox" href="https://www.instagram.com/argontita_ano" target="_blank" rel="noopener"><img class="ic-img" src="images/instagram.svg" alt=""><b>Instagram</b><small>@argontita_ano</small></a>
+      <a class="cbox" href="https://www.tiktok.com/@argontita" target="_blank" rel="noopener"><img class="ic-img" src="images/tiktok.svg" alt=""><b>TikTok</b><small>@argontita</small></a>
     </div>
   </div>
 </section>
@@ -200,6 +235,21 @@
   }
   document.getElementById("langBtn").onclick = () => { lang = lang === "id" ? "en" : "id"; apply(); };
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Menu HP
+  const burger = document.getElementById("burger");
+  const mmenu = document.getElementById("mmenu");
+  function setMenu(open){
+    mmenu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+  }
+  burger.onclick = () => setMenu(!mmenu.classList.contains("open"));
+  mmenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", e => { if (!e.target.closest("nav")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 640) setMenu(false); });
+
   apply();
 </script>
 </body>
